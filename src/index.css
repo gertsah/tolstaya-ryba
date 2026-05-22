@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Фирменная палитра «Толстая Рыба» — бело-оранжевый стиль
+   ------------------------------------------------------------------ */
+@theme {
+  --color-fugu: #ea4a1f; /* основной оранжево-красный (цвет логотипа) */
+  --color-fugu-deep: #c63a13; /* тёмный оттенок для ховеров */
+  --color-fugu-soft: #ff7a4d; /* светлый акцент */
+  --color-cream: #fdf7f0; /* тёплый кремово-белый фон */
+  --color-cream-2: #f6ebdd; /* второй кремовый тон */
+  --color-graphite: #211a16; /* тёмно-графитовый текст */
+  --color-graphite-soft: #5b5048; /* приглушённый текст */
+  --color-gold: #e0a253; /* тёплый золотистый акцент */
+
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ------------------------------------------------------------------
+   База
+   ------------------------------------------------------------------ */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-cream);
+  color: var(--color-graphite);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Якорные переходы не должны прятаться под фиксированной шапкой */
+#menu,
+#about,
+#contacts {
+  scroll-margin-top: 5rem;
+}
+
+/* Когда активен Lenis — отключаем нативный smooth, чтобы не конфликтовал */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Тонкий скролл-бар */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream-2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-fugu);
+  border-radius: 999px;
+  border: 2px solid var(--color-cream-2);
+}
+
+/* Скрыть нативный скроллбар у горизонтальных каруселей */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ------------------------------------------------------------------
+   Доступность: уважаем prefers-reduced-motion
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* will-change хелперы для анимируемых слоёв */
+.gpu {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+/* Бегущая строка (Marquee) */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Тонкая зернистость поверх всего — «бумажная» атмосфера, а не плоский цвет */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    display: none;
+  }
+}
